@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <title>Recrutamento Alpha</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b0b12; --panel:#151521; --muted:#a7a7bb; --accent:#9b7bff; --line:#2b2b3b; }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100vh; font-family:Inter,system-ui,Arial,sans-serif; color:#f6f4ff; background:radial-gradient(ellipse at top,#24203d 0%,#0b0b12 55%); padding:28px 16px; }
+    .wrap { width:min(680px,100%); margin:0 auto; }
+    header { text-align:center; padding:22px 12px 28px; }
+    .logo { font-size:13px; letter-spacing:.38em; color:#c8baff; font-weight:800; }
+    h1 { margin:14px 0 8px; font-size:clamp(30px,7vw,46px); letter-spacing:.04em; }
+    .sub { color:var(--muted); line-height:1.6; margin:0 auto; max-width:460px; }
+    .tag { display:inline-block; margin-top:18px; border:1px solid #4c3e79; color:#d8ceff; background:#211a36; padding:7px 12px; border-radius:999px; font-size:11px; letter-spacing:.12em; }
+    .card { background:linear-gradient(160deg,#191927,#12121c); border:1px solid var(--line); border-radius:22px; padding:24px; box-shadow:0 18px 60px #0007; }
+    h2 { margin:0 0 6px; font-size:21px; }
+    .hint { color:var(--muted); font-size:13px; margin:0 0 22px; line-height:1.5; }
+    label { display:block; font-size:13px; font-weight:700; margin:16px 0 8px; color:#e5e0ff; }
+    input, textarea, select { width:100%; padding:13px 14px; border-radius:12px; border:1px solid #38384c; background:#0e0e17; color:#fff; font:inherit; outline:none; }
+    input:focus, textarea:focus, select:focus { border-color:var(--accent); box-shadow:0 0 0 3px #9b7bff22; }
+    textarea { min-height:100px; resize:vertical; }
+    .choices { display:flex; gap:10px; }
+    .choices label { margin:0; flex:1; }
+    .choices input { width:auto; accent-color:var(--accent); margin-right:7px; }
+    .choice { display:flex; align-items:center; padding:12px; border:1px solid #38384c; border-radius:12px; background:#0e0e17; font-size:14px; }
+    button { width:100%; margin-top:22px; padding:15px 18px; border:0; border-radius:13px; background:linear-gradient(100deg,#9b7bff,#7050d8); color:white; font-size:14px; font-weight:900; letter-spacing:.07em; cursor:pointer; }
+    button:hover { filter:brightness(1.08); transform:translateY(-1px); }
+    .note { color:#9292a8; font-size:11px; text-align:center; line-height:1.5; margin:16px 4px 0; }
+    footer { text-align:center; color:#77778c; font-size:11px; letter-spacing:.12em; padding:22px 0 8px; }
+    @media (max-width:480px) { .card { padding:19px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo">ALPHA</div>
+      <h1>VAGA DE ADM</h1>
+      <p class="sub">Faça parte da equipe. Preencha sua candidatura e envie diretamente pelo WhatsApp.</p>
+      <span class="tag">RECRUTAMENTO</span>
+    </header>
+    <section class="card">
+      <h2>Formulário de inscrição</h2>
+      <p class="hint">Responda com atenção. Os campos são enviados na mensagem do WhatsApp.</p>
+      <form id="apply">
+        <label for="name">Seu nome ou apelido</label>
+        <input id="name" name="name" maxlength="60" placeholder="Como podemos te chamar?" required>
+        <label for="age">Sua idade</label>
+        <input id="age" name="age" type="number" min="13" max="99" placeholder="Sua idade" required>
+        <label>Você já teve experiência como ADM?</label>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="experience" value="Sim" required> Sim</label>
+          <label class="choice"><input type="radio" name="experience" value="Não"> Não</label>
+        </div>
+        <label for="reason">Por que quer ser ADM?</label>
+        <textarea id="reason" name="reason" maxlength="500" placeholder="Conte um pouco sobre sua vontade de ajudar a equipe..." required></textarea>
+        <button type="submit">ENVIAR CANDIDATURA PELO WHATSAPP ↗</button>
+      </form>
+      <p class="note">Ao tocar no botão, o WhatsApp será aberto com sua mensagem pronta. Você poderá revisar antes de enviar.</p>
+    </section>
+    <footer>RECRUTAMENTO ALPHA • CENTRAL DE INSCRIÇÕES</footer>
+  </main>
+  <script>
+    // Número de destino no formato internacional, sem +, espaços ou traços.
+    const WHATSAPP_DESTINO = "5521990133132";
+    document.getElementById("apply").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const nome = document.getElementById("name").value.trim();
+      const idade = document.getElementById("age").value.trim();
+      const experiencia = document.querySelector('input[name="experience"]:checked')?.value || "";
+      const motivo = document.getElementById("reason").value.trim();
+      const mensagem = [
+        "📋 *CANDIDATURA PARA ADM — RECRUTAMENTO ALPHA*",
+        "",
+        "👤 Nome: " + nome,
+        "🎂 Idade: " + idade,
+        "🛡️ Experiência: " + experiencia,
+        "",
+        "📝 Motivo: " + motivo
+      ].join("\n");
+      const url = "https://wa.me/" + WHATSAPP_DESTINO + "?text=" + encodeURIComponent(mensagem);
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
